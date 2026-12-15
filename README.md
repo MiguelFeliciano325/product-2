@@ -10,8 +10,8 @@
 
 > One line: what this is, and who it helps.
 
-**Partner:** [Business name, or a nickname like "a Bronx barbershop"] · **Partner's role:** [owner / manager]
-**Team:** [Your name(s)] · **Course:** CMP 464/343 Product 2 · **Last updated:** [date]
+**Partner:** Gas station with a convenience store inside and a Subway · **Partner's role:** Manager
+**Team:** Miguel Feliciano · **Course:** CMP 464/343 Product 2 · **Last updated:** 12/15/26
 **Live demo:** [deployment URL, video link, or "see Demo section"]
 
 ---
