@@ -163,25 +163,48 @@ flowchart TD
 ## 7. Tech Stack & Architecture
 
 ### Surface
-- **Surface:** [Web / Mobile / Desktop / CLI / Chat / Automation (+ simple interface)]
-- **Why:** *Where and how will your partner (or their customers) use it?*
+- **Surface:** Web application with workflow automation.
+- **Why:** The manager and employees can access the application through their phones or computers without downloading additional software. Employees can submit and respond to shift coverage requests from anywhere, while the manager can review responses and approve replacements through a centralized dashboard.
 
 ### Stack
 | Piece | Choice | Why |
 |---|---|---|
-| Front end / interface | | |
-| Back end / automation logic | | |
-| Data | | |
-| Outside services / APIs | | |
-| Hosting / where it runs | | |
+| Front end / interface |Next.js, React, Tailwind CSS |Provides a simple, responsive interface accessible on phones and computers. |
+| Back end / automation logic |Next.js, JavaScript |Handles coverage requests, checks employee availability, processes responses, and manages replacement approvals. |
+| Data |Supabase (PostgreSQL) |	Stores employee profiles, availability, coverage requests, responses, and request statuses. |
+| Outside services / APIs |Supabase API |Allows the application to retrieve, insert, and update database records without building a separate database server. |
+| Hosting / where it runs |Vercel and Supabase |Vercel hosts the web application, while Supabase hosts the database. |
 
 ### Architecture
 *Show how a trigger or request flows through the system.*
 
 ```mermaid
-flowchart LR
-  T["Trigger / user"] --> L["Logic: ..."] --> D[("Data: ...")]
-  L --> A["Action: ..."]
+flowchart TD
+    A["Employee submits coverage request"] --> B["Next.js / React Interface"]
+    B --> C["JavaScript Automation Logic"]
+    C --> D["Supabase API"]
+    D --> E[("Supabase Database")]
+
+    E --> F["Retrieve employee availability"]
+    F --> G["Check eligible employees"]
+    G --> H["Display coverage request"]
+
+    H --> I["Employees accept or decline"]
+    I --> J["Save responses to Supabase"]
+    J --> K["Manager reviews responses"]
+    K --> L["Manager approves replacement"]
+    L --> M["Update request status in Supabase"]
+    M --> N["Coverage request resolved"]
+
+    classDef interface fill:#dbeafe,stroke:#2563eb,color:#1e40af
+    classDef logic fill:#fef3c7,stroke:#d97706,color:#92400e
+    classDef database fill:#dcfce7,stroke:#16a34a,color:#166534
+
+    class A,B,H,I,K,L interface
+    class C,F,G logic
+    class D,E,J,M database
+    class N database
+
 ```
 
 ---
@@ -190,15 +213,25 @@ flowchart LR
 
 *One page, written in **plain language**: no tech jargon. You should be able to hand this to your partner.*
 
-**The problem we heard:** [1–2 sentences, in their words]
+**The problem we heard:** When an employee cannot work, you have to text other employees individually to find someone who can cover the shift. If nobody is available, you have to ask employees to work longer hours or cover the shift yourself, which takes away from your personal time.
 
-**What we're building:** [1–2 sentences]
+**What we're building:** We're building a simple website where employees can request shift coverage and other available employees can accept or decline the request. You will be able to see everyone's responses in one place and approve a replacement without having to manage multiple text conversations.
 
-**How it will help:** [time saved, money saved, fewer mistakes]
+**How it will help:** Potentially save 60–90 minutes per difficult shift coverage incident.
 
-**What you'll need to do:** [e.g. "fill out a form when a customer books" / "nothing, it runs automatically"]
+Reduce repetitive text messages and follow-ups.
 
-**What it won't do (yet):** [scope limits]
+Make it easier to keep track of employee responses.
+
+Reduce confusion about who is covering a shift.
+
+Reduce the stress involved in finding replacements.
+
+**What you'll need to do:** Employees will need to submit a request whenever they cannot work and check the website for available shifts. You will only need to review their responses, approve a replacement, and confirm that the shift is covered.
+
+**What it won't do (yet):** The website will not hire new employees, automatically create weekly schedules, manage payroll, or send text message notifications. It will not guarantee that a replacement is available or assign employees to shifts without your approval.
+
+The first version will use fictional employee information so we can test the process together before using it in the restaurant.
 
 ---
 
@@ -223,13 +256,7 @@ flowchart LR
 
 ---
 
-## 11. Team *(pairs only)*
 
-| Teammate | What I did (discovery, features, files) |
-|---|---|
-| | |
-
----
 
 ## 12. What We Learned
 
