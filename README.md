@@ -18,8 +18,6 @@
 
 ## 1. About the Partner
 
-*What do they do, who are their customers, and what are they trying to grow or improve?*
-
 A Subway restaurant located inside a conveniece store. Their customers are local residents who lives in the area, students, nurses, and people stopping by at the convenience store.
 
 The manager is currently short on workers and is trying to improve employee scheduling, staffing, and shift coverage. She struggles when employees go on vacation, request time off, or change their availability. Because of the limited number of workers, she often has to contact employees individually, ask them to work longer hours or double shifts, or cover shifts herself. She wants to improve scheduling efficiency, maintain adequate staffing, reduce her workload, and provide consistent customer service.
@@ -30,7 +28,7 @@ The manager is currently short on workers and is trying to improve employee sche
 
 *One entry per conversation. Use the notes template from the Discovery Guide.*
 
-### Conversation #1 · 12/5/26 · in person · with manager
+### Conversation #1 · 12/13/26 · in person · with manager
 - **Their goals:**
     Improve employee scheduling and shift coverage.
     Have enough workers throughout the week despite being short-staffed.
@@ -60,27 +58,7 @@ The manager is currently short on workers and is trying to improve employee sche
 
     3. "During the past four weeks, how many times did you have to find a replacement worker or cover a shift yourself?"
 
-### Conversation #2 · 12/15 · in person · with manager
-**Their goals:**
--
 
-**How the work happens today** (in their words):
--
-
-**Pain points** (how often · what it costs):
-- [pain]: [frequency] · [time / money / stress]
-
-**Tools they use now:**
--
-
-**What they've tried / wish existed:**
--
-
-**Best quote:** "..."
-
-**Questions for next time:**
--
- · …
 
 ---
 
@@ -97,15 +75,14 @@ flowchart TD
 
 ## 4. Problem Statement
 
-> **When** [a specific moment that keeps happening],
-> **[partner] struggles to** [what goes wrong],
-> **which costs them** [time / money / stress, with numbers from discovery].
-> **This happens because** [root cause].
-> **Right now they** [current workaround], **but** [why it falls short].
+> **When** employees request time off or become unavailable for their scheduled shifts
+> **Subway manager struggles to** find replacement workers and adjust the weekly schedule,
+> **which costs them** additional time and stress. In one incident, she spent approximately 2–3 hours finding coverage, and staffing coverage problems occur around 2–4 times per month.
+> **This happens because** the restaurant has only five workers with limited availability, employee retention problems, and an inefficient communication process.
+> **Right now they** individually texts employees, asks workers to extend their shifts by 1–2 hours, or covers shifts herself, **but** employees may be unavailable due to school or other commitments, may not respond to messages, and the manager ends up spending additional time coordinating coverage or working extra hours.
 
-**They'll know this is solved when:** [something your partner could observe changing]
+**They'll know this is solved when:** The manager can coordinate shift coverage and adjust employee schedules in under 1 hour instead of spending 2–3 hours individually texting employees. She can quickly identify available workers, receive timely responses, and reduce unnecessary follow-ups, while minimizing the number of times she has to cover shifts herself or ask employees to work longer hours.
 
-*Check: written about your partner, not you. Facts come from your discovery notes. No solution words (app, website, platform, dashboard, AI, automate…).*
 
 ---
 
