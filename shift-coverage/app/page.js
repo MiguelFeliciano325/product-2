@@ -75,6 +75,7 @@ export default function Home() {
       endTime: endTime,
       reason: reason,
       status: "pending",
+      responses: [],
     };
 
     setRequests((previousRequests) => [
@@ -106,6 +107,32 @@ export default function Home() {
         employee.availability.includes(day)
     );
   }
+  function handleResponse(requestId, decision) {
+  setRequests((previousRequests) =>
+    previousRequests.map((request) => {
+      if (request.id !== requestId) {
+        return request;
+      }
+
+      const newResponse = {
+        employeeId: currentUser.id,
+        employeeName: currentUser.name,
+        decision: decision,
+      };
+
+      return {
+        ...request,
+        responses: [
+          ...request.responses.filter(
+            (response) =>
+              response.employeeId !== currentUser.id
+          ),
+          newResponse,
+        ],
+      };
+    })
+  );
+}
 
   // Determine which requests the current user can see
   const visibleRequests = requests.filter(
@@ -292,7 +319,7 @@ export default function Home() {
               </span>
             </p>
 
-            {/* Display eligible employees */}
+                        {/* Display eligible employees */}
             <p className="mt-3 font-semibold">
               Eligible Employees:
             </p>
@@ -312,6 +339,61 @@ export default function Home() {
                 )}
               </ul>
             )}
+
+            {/* Step 6.3: Accept and Decline buttons */}
+            {currentUser.role === "employee" &&
+              request.status === "pending" &&
+              getEligibleEmployees(request).some(
+                (employee) => employee.id === currentUser.id
+              ) && (
+                <div className="mt-4 flex gap-3">
+                  <button
+                    onClick={() =>
+                      handleResponse(request.id, "accepted")
+                    }
+                    className="rounded-lg bg-green-600 px-4 py-2 text-white hover:bg-green-700"
+                  >
+                    Accept
+                  </button>
+
+                  <button
+                    onClick={() =>
+                      handleResponse(request.id, "declined")
+                    }
+                    className="rounded-lg bg-red-600 px-4 py-2 text-white hover:bg-red-700"
+                  >
+                    Decline
+                  </button>
+                </div>
+              )}
+
+            {/* Step 6.4: Display employee responses */}
+            <div className="mt-4">
+              <p className="font-semibold">
+                Employee Responses:
+              </p>
+
+              {request.responses.length === 0 && (
+                <p className="text-gray-500">
+                  No responses yet.
+                </p>
+              )}
+
+              {request.responses.map((response) => (
+                <p key={response.employeeId}>
+                  {response.employeeName}:{" "}
+                  <span
+                    className={
+                      response.decision === "accepted"
+                        ? "font-semibold text-green-600"
+                        : "font-semibold text-red-600"
+                    }
+                  >
+                    {response.decision}
+                  </span>
+                </p>
+              ))}
+            </div>
           </div>
         ))}
       </div>
