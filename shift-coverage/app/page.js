@@ -76,6 +76,8 @@ export default function Home() {
       reason: reason,
       status: "pending",
       responses: [],
+      assignedEmployeeId: null,
+      assignedEmployeeName: null,
     };
 
     setRequests((previousRequests) => [
@@ -129,6 +131,40 @@ export default function Home() {
           ),
           newResponse,
         ],
+      };
+    })
+  );
+}
+
+function handleApproval(requestId, response) {
+  if (currentUser.role !== "manager") {
+    return;
+  }
+
+  setRequests((previousRequests) =>
+    previousRequests.map((request) => {
+      if (
+        request.id !== requestId ||
+        request.status !== "pending"
+      ) {
+        return request;
+      }
+
+      const acceptedResponse = request.responses.find(
+        (item) =>
+          item.employeeId === response.employeeId &&
+          item.decision === "accepted"
+      );
+
+      if (!acceptedResponse) {
+        return request;
+      }
+
+      return {
+        ...request,
+        status: "resolved",
+        assignedEmployeeId: acceptedResponse.employeeId,
+        assignedEmployeeName: acceptedResponse.employeeName,
       };
     })
   );
@@ -314,9 +350,15 @@ export default function Home() {
 
             <p>
               <strong>Status:</strong>{" "}
-              <span className="font-semibold text-yellow-600">
-                {request.status}
-              </span>
+              <span
+                className={
+                request.status === "resolved"
+                  ? "font-semibold text-green-600"
+                  : "font-semibold text-yellow-600"
+              }
+            >
+              {request.status}
+            </span>
             </p>
 
                         {/* Display eligible employees */}
@@ -367,7 +409,7 @@ export default function Home() {
                 </div>
               )}
 
-            {/* Step 6.4: Display employee responses */}
+                        {/* Display employee responses */}
             <div className="mt-4">
               <p className="font-semibold">
                 Employee Responses:
@@ -380,20 +422,57 @@ export default function Home() {
               )}
 
               {request.responses.map((response) => (
-                <p key={response.employeeId}>
-                  {response.employeeName}:{" "}
-                  <span
-                    className={
-                      response.decision === "accepted"
-                        ? "font-semibold text-green-600"
-                        : "font-semibold text-red-600"
-                    }
-                  >
-                    {response.decision}
-                  </span>
-                </p>
+                <div
+                  key={response.employeeId}
+                  className="mt-2 flex items-center justify-between"
+                >
+                  <p>
+                    {response.employeeName}:{" "}
+                    <span
+                      className={
+                        response.decision === "accepted"
+                          ? "font-semibold text-green-600"
+                          : "font-semibold text-red-600"
+                      }
+                    >
+                      {response.decision}
+                    </span>
+                  </p>
+
+                  {/* Manager approval button */}
+                  {currentUser.role === "manager" &&
+                    request.status === "pending" &&
+                    response.decision === "accepted" && (
+                      <button
+                        onClick={() =>
+                          handleApproval(request.id, response)
+                        }
+                        className="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+                      >
+                        Approve
+                      </button>
+                    )}
+                </div>
               ))}
             </div>
+
+            {/* Display assigned replacement */}
+            {request.status === "resolved" && (
+              <div className="mt-4 rounded-lg border border-green-300 bg-green-50 p-4">
+                <p className="font-bold text-green-700">
+                  Coverage Resolved
+                </p>
+
+                <p>
+                  Assigned Employee:{" "}
+                  {request.assignedEmployeeName}
+                </p>
+
+                <p>
+                  This shift has been approved by the manager.
+                </p>
+              </div>
+            )}
           </div>
         ))}
       </div>
