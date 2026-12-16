@@ -59,7 +59,7 @@ The manager is currently short on workers and is trying to improve employee sche
 
 ---
 
-## 3. Workflow Map (today)
+## 3. Workflow Map
 
 *Show how the work happens now, step by step. Mark 🔴 slow · 🔁 repetitive · ❌ error-prone · 🕳️ falls through the cracks. Use a Mermaid diagram or a photo.*
 
@@ -116,10 +116,12 @@ flowchart TD
 
 | Area | Today (existing) | Desired | Gap |
 |---|---|---|---|
-| | | | |
-| | | | |
+|Shift coverage requests |Employees individually text the manager when they cannot work. |Employees submit coverage requests through a centralized application. |No centralized system for managing coverage requests. |
+|Finding replacements |The manager individually texts employees and waits for responses. |The system identifies potentially available employees and displays coverage requests to them. |Repetitive manual communication and delayed responses. |
+|Response tracking |The manager keeps track of employee responses through text messages. |Employees accept or decline requests through the application. |No centralized view of employee responses. |
+|Replacement approval |The manager manually coordinates and confirms replacements. |The manager reviews responses, approves a replacement, and marks the request as resolved. |Manual coordination and additional follow-ups. |
 
-**Solution type:** [use an existing tool better / automation / custom app / a mix]. *Why does this fit your partner?*
+**Solution type:** A mix of automation and a custom web application. *Why does this fit your partner?* A custom web application with workflow automation fits my partner because the restaurant has only five employees and does not require a complicated workforce management system. The application would automate repetitive tasks involved in finding shift coverage while allowing the manager to maintain control over scheduling decisions. It would be built using Next.js and Supabase, focusing on a simple and accessible interface that can be used on both computers and mobile devices.
 
 ---
 
