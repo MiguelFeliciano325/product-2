@@ -237,29 +237,9 @@ The first version will use fictional employee information so we can test the pro
 
 ---
 
-## 9. Demo
-
-*Screenshots, a GIF, a video (under 2 min), or a live link. For automations, show the whole flow from trigger to result.*
-
-![Screenshot](screenshot.png)
-
----
-
-## 10. Partner Feedback
-
-**Date and format:** [in person / video call]
-
-- "Quote 1"
-- "Quote 2"
-
-**What worked:**
-**What didn't / was confusing:**
-**What they'd want next:**
-
----
-
-
 
 ## 12. What We Learned
 
 *What you didn't know at first, how you figured it out (which tools, tutorials and AI), where the AI got it wrong, and what you'd do differently.*
+
+I learned to use tools to make coding easier but also how to better use AI for my learning. Having AI help with searching up tutorials and also helping me understand the code even when i have no knowledge of javascript
