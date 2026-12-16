@@ -26,7 +26,6 @@ The manager is currently short on workers and is trying to improve employee sche
 
 ## 2. Discovery Log
 
-*One entry per conversation. Use the notes template from the Discovery Guide.*
 
 ### Conversation #1 · 12/13/26 · in person · with manager
 - **Their goals:**
@@ -58,8 +57,6 @@ The manager is currently short on workers and is trying to improve employee sche
 
     3. "During the past four weeks, how many times did you have to find a replacement worker or cover a shift yourself?"
 
-
-
 ---
 
 ## 3. Workflow Map (today)
@@ -68,7 +65,36 @@ The manager is currently short on workers and is trying to improve employee sche
 
 ```mermaid
 flowchart TD
-  A["Step 1"] --> B["Step 2 🔁"] --> C["Step 3 ❌"]
+    A["Employee texts manager that they cannot work"] --> B["Manager reviews existing employee schedules"]
+    B --> C["🔴 🔁 Manager individually texts employees"]
+    C --> D["🔴 🕳️ Manager waits for responses"]
+    D --> E{"Is a replacement available?"}
+
+    E -->|Yes| F["Manager assigns replacement worker"]
+    E -->|No| G["🔁 Manager asks original employee if they can still work"]
+
+    G --> H{"Can original employee work?"}
+    H -->|Yes| I["Keep original shift"]
+    H -->|No| J{"Can another employee extend their shift?"}
+
+    J -->|Yes| K["🔴 Employee works extra 1–2 hours or double shift"]
+    J -->|No| L["🔴 Manager covers the shift herself"]
+
+    F --> M["🔁 Manager adjusts weekly schedule"]
+    K --> M
+    L --> M
+    I --> N["Shift coverage resolved"]
+    M --> N
+
+    classDef pain fill:#fee2e2,stroke:#dc2626,color:#991b1b
+    classDef decision fill:#fef3c7,stroke:#d97706,color:#92400e
+    classDef complete fill:#dcfce7,stroke:#16a34a,color:#166534
+
+    class C,D,G,K,L,M pain
+    class E,H,J decision
+    class N complete
+
+
 ```
 
 ---
