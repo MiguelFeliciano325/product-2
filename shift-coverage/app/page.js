@@ -188,39 +188,51 @@ async function handleSubmit(e) {
 }
 
 
-function handleApproval(requestId, response) {
+async function handleApproval(requestId, response) {
   if (currentUser.role !== "manager") {
     return;
   }
 
-  setRequests((previousRequests) =>
-    previousRequests.map((request) => {
-      if (
-        request.id !== requestId ||
-        request.status !== "pending"
-      ) {
-        return request;
-      }
-
-      const acceptedResponse = request.responses.find(
-        (item) =>
-          item.employeeId === response.employeeId &&
-          item.decision === "accepted"
-      );
-
-      if (!acceptedResponse) {
-        return request;
-      }
-
-      return {
-        ...request,
-        status: "resolved",
-        assignedEmployeeId: acceptedResponse.employeeId,
-        assignedEmployeeName: acceptedResponse.employeeName,
-      };
-    })
+  const request = requests.find(
+    (item) => item.id === requestId
   );
+
+  if (!request || request.status !== "pending") {
+    return;
+  }
+
+  const acceptedResponse = request.responses.find(
+    (item) =>
+      item.employeeId === response.employeeId &&
+      item.decision === "accepted"
+  );
+
+  if (!acceptedResponse) {
+    return;
+  }
+
+  const { data, error } = await supabase
+    .from("coverage_requests")
+    .update({
+      status: "resolved",
+      assigned_employee_id: acceptedResponse.employeeId,
+    })
+    .eq("id", requestId)
+    .eq("status", "pending")
+    .select("id")
+    .single();
+
+  if (error || !data) {
+    console.error("Error approving request:", error);
+    alert("Failed to approve coverage request.");
+    return;
+  }
+
+  await fetchRequests();
+
+  alert("Coverage request resolved!");
 }
+
 
   if (loading) {
   return (
