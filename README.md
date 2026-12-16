@@ -217,7 +217,9 @@ flowchart TD
 
 **What we're building:** We're building a simple website where employees can request shift coverage and other available employees can accept or decline the request. You will be able to see everyone's responses in one place and approve a replacement without having to manage multiple text conversations.
 
-**How it will help:** Potentially save 60–90 minutes per difficult shift coverage incident.
+**How it will help:** 
+
+Potentially save 60–90 minutes per difficult shift coverage incident.
 
 Reduce repetitive text messages and follow-ups.
 
