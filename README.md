@@ -129,18 +129,34 @@ flowchart TD
 
 | Feature (what it does) | Benefit for the partner | MVP or Later? |
 |---|---|---|
-| | | |
-| | | |
-| | | |
+|Shift coverage request form that automatically displays requests to potentially available employees. |Reduces the need for the manager to individually contact employees. |MVP |
+|Employee accept or decline functionality. |Collects responses in one place and reduces repetitive follow-ups. |MVP |
+|Manager dashboard for reviewing responses, approving replacements, and resolving requests. |Simplifies coordination and allows the manager to maintain control. |MVP |
+|Employee availability and vacation management. |Helps identify staffing conflicts before they occur. |Later |
+|Automatic weekly schedule updates. |Reduces manual scheduling work. |Later |
+|Email or SMS notifications. |Alerts employees without requiring them to constantly check the application. |Later |
+|Employee authentication and role-based access. |Protects employee information and prevents unauthorized actions. |Later |
 
 **MVP (2–3 features):**
--
+- Automated shift coverage requests: Employees submit coverage requests, and the system displays them to potentially available employees based on predefined availability.
+- Employee response tracking: Employees can accept or decline coverage requests, and their responses are recorded in a centralized database.
+- Manager approval dashboard: The manager can review employee responses, approve a replacement, and mark the coverage request as resolved.
 
 **Later:**
--
+- Employee availability and vacation management.
+- Automatic weekly schedule updates.
+- Email and SMS notifications.
+- Secure employee and manager accounts.
+- Automatic reminders for unanswered requests.
+- Analytics for staffing shortages and coverage history.
 
 **Not doing:**
--
+- Payroll and salary management.
+- Employee recruitment and hiring.
+- AI-generated employee schedules.
+- Employee attendance and time-clock tracking.
+- Fully automatic shift assignments without manager approval.
+- Native iOS or Android applications.
 
 ---
 
