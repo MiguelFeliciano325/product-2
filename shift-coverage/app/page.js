@@ -84,42 +84,41 @@ export default function Home() {
 }
 
 
-  // Submit a new coverage request
-  function handleSubmit(e) {
-    e.preventDefault();
+async function handleSubmit(e) {
+  e.preventDefault();
 
-    if (endTime <= startTime) {
-      alert("End time must be after start time.");
-      return;
-    }
+  if (endTime <= startTime) {
+    alert("End time must be after start time.");
+    return;
+  }
 
-    const newRequest = {
-      id: crypto.randomUUID(),
-      employeeId: currentUser.id,
-      employeeName: currentUser.name,
+  const { error } = await supabase
+    .from("coverage_requests")
+    .insert({
+      employee_id: currentUser.id,
       date: date,
-      startTime: startTime,
-      endTime: endTime,
+      start_time: startTime,
+      end_time: endTime,
       reason: reason,
       status: "pending",
-      responses: [],
-      assignedEmployeeId: null,
-      assignedEmployeeName: null,
-    };
+    });
 
-    setRequests((previousRequests) => [
-      ...previousRequests,
-      newRequest,
-    ]);
-
-    // Clear form fields
-    setDate("");
-    setStartTime("");
-    setEndTime("");
-    setReason("");
-
-    alert("Coverage request submitted!");
+  if (error) {
+    console.error("Error submitting request:", error);
+    alert("Failed to submit coverage request.");
+    return;
   }
+
+  await fetchRequests();
+
+  setDate("");
+  setStartTime("");
+  setEndTime("");
+  setReason("");
+
+  alert("Coverage request submitted!");
+}
+
 
   // Find employees who are potentially available
   function getEligibleEmployees(request) {
