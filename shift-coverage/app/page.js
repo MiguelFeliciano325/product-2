@@ -2,56 +2,318 @@
 
 import { useState } from "react";
 
+// Fake employee data
 const employees = [
-  { id: 1, name: "Alex", role: "employee" },
-  { id: 2, name: "Jordan", role: "employee" },
-  { id: 3, name: "Sam", role: "employee" },
-  { id: 4, name: "Taylor", role: "employee" },
-  { id: 5, name: "Chris", role: "employee" },
-  { id: 6, name: "Manager", role: "manager" },
+  {
+    id: 1,
+    name: "Alex",
+    role: "employee",
+    availability: ["Friday", "Saturday", "Sunday"],
+  },
+  {
+    id: 2,
+    name: "Jordan",
+    role: "employee",
+    availability: ["Monday", "Wednesday", "Friday"],
+  },
+  {
+    id: 3,
+    name: "Sam",
+    role: "employee",
+    availability: ["Tuesday", "Thursday", "Saturday"],
+  },
+  {
+    id: 4,
+    name: "Taylor",
+    role: "employee",
+    availability: ["Saturday", "Sunday"],
+  },
+  {
+    id: 5,
+    name: "Chris",
+    role: "employee",
+    availability: [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+    ],
+  },
+  {
+    id: 6,
+    name: "Manager",
+    role: "manager",
+    availability: [],
+  },
 ];
 
 export default function Home() {
+  // State variables
   const [currentUser, setCurrentUser] = useState(employees[5]);
+  const [date, setDate] = useState("");
+  const [startTime, setStartTime] = useState("");
+  const [endTime, setEndTime] = useState("");
+  const [reason, setReason] = useState("");
+  const [requests, setRequests] = useState([]);
+
+  // Submit a new coverage request
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    if (endTime <= startTime) {
+      alert("End time must be after start time.");
+      return;
+    }
+
+    const newRequest = {
+      id: crypto.randomUUID(),
+      employeeId: currentUser.id,
+      employeeName: currentUser.name,
+      date: date,
+      startTime: startTime,
+      endTime: endTime,
+      reason: reason,
+      status: "pending",
+    };
+
+    setRequests((previousRequests) => [
+      ...previousRequests,
+      newRequest,
+    ]);
+
+    // Clear form fields
+    setDate("");
+    setStartTime("");
+    setEndTime("");
+    setReason("");
+
+    alert("Coverage request submitted!");
+  }
+
+  // Find employees who are potentially available
+  function getEligibleEmployees(request) {
+    const day = new Date(
+      request.date + "T00:00:00"
+    ).toLocaleDateString("en-US", {
+      weekday: "long",
+    });
+
+    return employees.filter(
+      (employee) =>
+        employee.role === "employee" &&
+        employee.id !== request.employeeId &&
+        employee.availability.includes(day)
+    );
+  }
+
+  // Determine which requests the current user can see
+  const visibleRequests = requests.filter(
+    (request) =>
+      currentUser.role === "manager" ||
+      request.employeeId === currentUser.id ||
+      getEligibleEmployees(request).some(
+        (employee) => employee.id === currentUser.id
+      )
+  );
 
   return (
     <main className="min-h-screen bg-gray-100 p-8 text-gray-900">
+      {/* Application title */}
       <h1 className="text-3xl font-bold">ShiftSync</h1>
 
       <p className="mt-2 text-gray-600">
         Employee Shift Coverage Management
       </p>
 
+      {/* User selection dropdown */}
       <div className="mt-6">
-  <label className="block font-semibold">
-    Select User
-  </label>
+        <label className="block font-semibold">
+          Select User
+        </label>
 
-  <select
-    className="mt-2 rounded-lg border bg-white p-3"
-    value={currentUser.id}
-    onChange={(e) => {
-      const selectedUser = employees.find(
-        (employee) => employee.id === Number(e.target.value)
-      );
+        <select
+          className="mt-2 rounded-lg border bg-white p-3"
+          value={currentUser.id}
+          onChange={(e) => {
+            const selectedUser = employees.find(
+              (employee) =>
+                employee.id === Number(e.target.value)
+            );
 
-      setCurrentUser(selectedUser);
-    }}
-  >
-    {employees.map((employee) => (
-      <option key={employee.id} value={employee.id}>
-        {employee.name} - {employee.role}
-      </option>
-    ))}
-  </select>
-</div>
+            setCurrentUser(selectedUser);
+          }}
+        >
+          {employees.map((employee) => (
+            <option
+              key={employee.id}
+              value={employee.id}
+            >
+              {employee.name} - {employee.role}
+            </option>
+          ))}
+        </select>
+      </div>
 
+      {/* Welcome card */}
       <div className="mt-6 rounded-lg bg-white p-6 shadow">
         <h2 className="text-xl font-bold">
           Welcome, {currentUser.name}
         </h2>
 
         <p>Role: {currentUser.role}</p>
+
+        {currentUser.role === "employee" && (
+          <p className="mt-2 text-gray-600">
+            Available: {currentUser.availability.join(", ")}
+          </p>
+        )}
+      </div>
+
+      {/* Coverage request form - employees only */}
+      {currentUser.role === "employee" && (
+        <div className="mt-6 rounded-lg bg-white p-6 shadow">
+          <h2 className="mb-4 text-xl font-bold">
+            Request Shift Coverage
+          </h2>
+
+          <form
+            onSubmit={handleSubmit}
+            className="space-y-4"
+          >
+            <div>
+              <label className="block font-semibold">
+                Shift Date
+              </label>
+
+              <input
+                type="date"
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+                className="w-full rounded border p-2"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="block font-semibold">
+                Start Time
+              </label>
+
+              <input
+                type="time"
+                value={startTime}
+                onChange={(e) =>
+                  setStartTime(e.target.value)
+                }
+                className="w-full rounded border p-2"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="block font-semibold">
+                End Time
+              </label>
+
+              <input
+                type="time"
+                value={endTime}
+                onChange={(e) =>
+                  setEndTime(e.target.value)
+                }
+                className="w-full rounded border p-2"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="block font-semibold">
+                Reason (Optional)
+              </label>
+
+              <textarea
+                value={reason}
+                onChange={(e) =>
+                  setReason(e.target.value)
+                }
+                className="w-full rounded border p-2"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="rounded-lg bg-green-600 px-4 py-2 text-white hover:bg-green-700"
+            >
+              Submit Request
+            </button>
+          </form>
+        </div>
+      )}
+
+      {/* Coverage requests list */}
+      <div className="mt-6 rounded-lg bg-white p-6 shadow">
+        <h2 className="mb-4 text-xl font-bold">
+          Coverage Requests
+        </h2>
+
+        {visibleRequests.length === 0 && (
+          <p>No coverage requests available.</p>
+        )}
+
+        {visibleRequests.map((request) => (
+          <div
+            key={request.id}
+            className="mb-3 rounded-lg border p-4"
+          >
+            <p>
+              <strong>Employee:</strong>{" "}
+              {request.employeeName}
+            </p>
+
+            <p>
+              <strong>Date:</strong> {request.date}
+            </p>
+
+            <p>
+              <strong>Shift:</strong>{" "}
+              {request.startTime} - {request.endTime}
+            </p>
+
+            <p>
+              <strong>Reason:</strong>{" "}
+              {request.reason || "Not provided"}
+            </p>
+
+            <p>
+              <strong>Status:</strong>{" "}
+              <span className="font-semibold text-yellow-600">
+                {request.status}
+              </span>
+            </p>
+
+            {/* Display eligible employees */}
+            <p className="mt-3 font-semibold">
+              Eligible Employees:
+            </p>
+
+            {getEligibleEmployees(request).length === 0 ? (
+              <p className="text-red-600">
+                No available employees.
+              </p>
+            ) : (
+              <ul className="ml-5 list-disc">
+                {getEligibleEmployees(request).map(
+                  (employee) => (
+                    <li key={employee.id}>
+                      {employee.name}
+                    </li>
+                  )
+                )}
+              </ul>
+            )}
+          </div>
+        ))}
       </div>
     </main>
   );
