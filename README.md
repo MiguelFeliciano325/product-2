@@ -20,7 +20,9 @@
 
 *What do they do, who are their customers, and what are they trying to grow or improve?*
 
-[Your answer]
+A Subway restaurant located inside a conveniece store. Their customers are local residents who lives in the area, students, nurses, and people stopping by at the convenience store.
+
+The manager is currently short on workers and is trying to improve employee scheduling, staffing, and shift coverage. She struggles when employees go on vacation, request time off, or change their availability. Because of the limited number of workers, she often has to contact employees individually, ask them to work longer hours or double shifts, or cover shifts herself. She wants to improve scheduling efficiency, maintain adequate staffing, reduce her workload, and provide consistent customer service.
 
 ---
 
@@ -28,15 +30,57 @@
 
 *One entry per conversation. Use the notes template from the Discovery Guide.*
 
-### Conversation #1 · [date] · [in person / phone] · with [role]
+### Conversation #1 · 12/5/26 · in person · with manager
 - **Their goals:**
-- **How the work happens today:**
-- **Pain points** (how often · what it costs):
-- **Tools they use now:**
-- **What they've tried / wish existed:**
-- **Best quote:** "..."
+    Improve employee scheduling and shift coverage.
+    Have enough workers throughout the week despite being short-staffed.
+    Avoid having to cover shifts herself or ask employees to work longer hours.
 
-### Conversation #2 · [date] · …
+- **How the work happens today:**
+    Em
+- **Pain points** (how often · what it costs):
+    Employee shortages: ongoing, especially during vacation periods, difficulty maintaining enough workers and increased workload
+    Schedule changes: whenever employees request time off or become unavailable , additional time and effort spent adjusting schedules
+    Finding replacements: whenever a shift needs coverage , time spoent individually contacting employees.
+    Extended and double shifts: when replacement workers are unavailable, increased employee fatigue and workload
+    Manager covering shifts: when no workers are available, additional working hours and less personal time
+- **Tools they use now:**
+    Manual coordination of employee availability,vacations and shift coverage
+    individual text messages to communicate with employees
+- **What they've tried / wish existed:**
+    Requiring employees to communicate availability changes by Sunday for next week schedule
+    Personally covering shifts when necessary
+    A potential improvement would be a centralized  system for viewing employee availabilty, managing schedules, and coordinating shift coverage.
+- **Questions for next time:** 
+    1. "How many employees do you currently have, and what has happened when you've tried to hire additional workers?"
+
+
+    2. "Before you started texting employees during that incident, what information did you already have about their availability?"
+
+
+    3. "During the past four weeks, how many times did you have to find a replacement worker or cover a shift yourself?"
+
+### Conversation #2 · 12/15 · in person · with manager
+**Their goals:**
+-
+
+**How the work happens today** (in their words):
+-
+
+**Pain points** (how often · what it costs):
+- [pain]: [frequency] · [time / money / stress]
+
+**Tools they use now:**
+-
+
+**What they've tried / wish existed:**
+-
+
+**Best quote:** "..."
+
+**Questions for next time:**
+-
+ · …
 
 ---
 
