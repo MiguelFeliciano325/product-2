@@ -50,10 +50,10 @@ export default function Home() {
   }
 }, [employees]);
 
-  async function fetchRequests() {
+ async function fetchRequests() {
   const { data, error } = await supabase
     .from("coverage_requests")
-    .select("*")
+    .select("*, responses(*)")
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -63,17 +63,31 @@ export default function Home() {
 
   const formattedRequests = data.map((request) => ({
     id: request.id,
+
     employeeId: request.employee_id,
+
     employeeName: employees.find(
       (employee) => employee.id === request.employee_id
     )?.name || "Unknown",
+
     date: request.date,
     startTime: request.start_time.slice(0, 5),
     endTime: request.end_time.slice(0, 5),
     reason: request.reason,
     status: request.status,
-    responses: [],
+
+    responses: request.responses.map((response) => ({
+      employeeId: response.employee_id,
+
+      employeeName: employees.find(
+        (employee) => employee.id === response.employee_id
+      )?.name || "Unknown",
+
+      decision: response.decision,
+    })),
+
     assignedEmployeeId: request.assigned_employee_id,
+
     assignedEmployeeName: employees.find(
       (employee) =>
         employee.id === request.assigned_employee_id
@@ -82,6 +96,7 @@ export default function Home() {
 
   setRequests(formattedRequests);
 }
+
 
 
 async function handleSubmit(e) {
@@ -135,32 +150,43 @@ async function handleSubmit(e) {
         employee.availability.includes(day)
     );
   }
-  function handleResponse(requestId, decision) {
-  setRequests((previousRequests) =>
-    previousRequests.map((request) => {
-      if (request.id !== requestId) {
-        return request;
-      }
-
-      const newResponse = {
-        employeeId: currentUser.id,
-        employeeName: currentUser.name,
-        decision: decision,
-      };
-
-      return {
-        ...request,
-        responses: [
-          ...request.responses.filter(
-            (response) =>
-              response.employeeId !== currentUser.id
-          ),
-          newResponse,
-        ],
-      };
-    })
+  async function handleResponse(requestId, decision) {
+  const request = requests.find(
+    (item) => item.id === requestId
   );
+
+  if (
+    !request ||
+    request.status !== "pending" ||
+    !getEligibleEmployees(request).some(
+      (employee) => employee.id === currentUser.id
+    )
+  ) {
+    return;
+  }
+
+  const { error } = await supabase
+    .from("responses")
+    .upsert(
+      {
+        request_id: requestId,
+        employee_id: currentUser.id,
+        decision: decision,
+      },
+      {
+        onConflict: "request_id,employee_id",
+      }
+    );
+
+  if (error) {
+    console.error("Error saving response:", error);
+    alert("Failed to save response.");
+    return;
+  }
+
+  await fetchRequests();
 }
+
 
 function handleApproval(requestId, response) {
   if (currentUser.role !== "manager") {
