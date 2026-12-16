@@ -1,61 +1,88 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { supabase } from "../lib/supabase";
 
-// Fake employee data
-const employees = [
-  {
-    id: 1,
-    name: "Alex",
-    role: "employee",
-    availability: ["Friday", "Saturday", "Sunday"],
-  },
-  {
-    id: 2,
-    name: "Jordan",
-    role: "employee",
-    availability: ["Monday", "Wednesday", "Friday"],
-  },
-  {
-    id: 3,
-    name: "Sam",
-    role: "employee",
-    availability: ["Tuesday", "Thursday", "Saturday"],
-  },
-  {
-    id: 4,
-    name: "Taylor",
-    role: "employee",
-    availability: ["Saturday", "Sunday"],
-  },
-  {
-    id: 5,
-    name: "Chris",
-    role: "employee",
-    availability: [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-    ],
-  },
-  {
-    id: 6,
-    name: "Manager",
-    role: "manager",
-    availability: [],
-  },
-];
+
 
 export default function Home() {
   // State variables
-  const [currentUser, setCurrentUser] = useState(employees[5]);
+  const [employees, setEmployees] = useState([]);
+  const [currentUser, setCurrentUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
   const [date, setDate] = useState("");
   const [startTime, setStartTime] = useState("");
   const [endTime, setEndTime] = useState("");
   const [reason, setReason] = useState("");
   const [requests, setRequests] = useState([]);
+  
+  useEffect(() => {
+  async function fetchEmployees() {
+    const { data, error } = await supabase
+      .from("employees")
+      .select("*")
+      .order("id", { ascending: true });
+
+    if (error) {
+      console.error("Error fetching employees:", error);
+      setLoadError(error.message);
+      setLoading(false);
+      return;
+    }
+
+    setEmployees(data);
+
+    const manager = data.find(
+      (employee) => employee.role === "manager"
+    );
+
+    setCurrentUser(manager || data[0] || null);
+    setLoading(false);
+  }
+
+  fetchEmployees();
+}, []);
+
+  useEffect(() => {
+  if (employees.length > 0) {
+    fetchRequests();
+  }
+}, [employees]);
+
+  async function fetchRequests() {
+  const { data, error } = await supabase
+    .from("coverage_requests")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Error fetching requests:", error);
+    return;
+  }
+
+  const formattedRequests = data.map((request) => ({
+    id: request.id,
+    employeeId: request.employee_id,
+    employeeName: employees.find(
+      (employee) => employee.id === request.employee_id
+    )?.name || "Unknown",
+    date: request.date,
+    startTime: request.start_time.slice(0, 5),
+    endTime: request.end_time.slice(0, 5),
+    reason: request.reason,
+    status: request.status,
+    responses: [],
+    assignedEmployeeId: request.assigned_employee_id,
+    assignedEmployeeName: employees.find(
+      (employee) =>
+        employee.id === request.assigned_employee_id
+    )?.name || null,
+  }));
+
+  setRequests(formattedRequests);
+}
+
 
   // Submit a new coverage request
   function handleSubmit(e) {
@@ -167,6 +194,23 @@ function handleApproval(requestId, response) {
         assignedEmployeeName: acceptedResponse.employeeName,
       };
     })
+  );
+}
+
+  if (loading) {
+  return (
+    <main className="p-8">
+      <h1>Loading ShiftSync...</h1>
+    </main>
+  );
+}
+
+if (loadError || !currentUser) {
+  return (
+    <main className="p-8">
+      <h1>Unable to load employees.</h1>
+      <p>{loadError || "No employees found."}</p>
+    </main>
   );
 }
 
@@ -351,7 +395,7 @@ function handleApproval(requestId, response) {
             <p>
               <strong>Status:</strong>{" "}
               <span
-                className={
+              className={
                 request.status === "resolved"
                   ? "font-semibold text-green-600"
                   : "font-semibold text-yellow-600"
